@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html class="dark" lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BRBR_SHOP | СУВЕРЕННЫЙ МЯТЕЖНИК</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Epilogue:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#4c3f00",
+                        "surface-bright": "#3a3939",
+                        "on-background": "#e5e2e1",
+                        "inverse-primary": "#ba1a20",
+                        "tertiary-fixed-dim": "#e9c400",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#b7b5b4",
+                        "background": "#131313",
+                        "surface-variant": "#353534",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "primary-container": "#D32F2F",
+                        "on-primary": "#680008",
+                        "tertiary-container": "#c9a900",
+                        "tertiary": "#e9c400",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed": "#ffe16d",
+                        "on-secondary": "#313030",
+                        "error": "#ffb4ab",
+                        "primary": "#D32F2F",
+                        "surface": "#131313",
+                        "surface-container": "#201f1f",
+                        "outline-variant": "#5b403d",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary-fixed": "#ffdad6",
+                        "outline": "#ab8985",
+                        "secondary-fixed": "#e5e2e1",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-tertiary": "#3a3000",
+                        "on-primary-fixed-variant": "#930010",
+                        "on-primary-container": "#fff2f0",
+                        "surface-dim": "#131313",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-error": "#690005",
+                        "secondary-container": "#474746",
+                        "inverse-on-surface": "#313030",
+                        "secondary": "#c8c6c5",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-tertiary-fixed": "#221b00",
+                        "on-tertiary-fixed-variant": "#544600",
+                        "inverse-surface": "#e5e2e1",
+                        "on-surface": "#e5e2e1",
+                        "on-surface-variant": "#e4beba",
+                        "on-primary-fixed": "#410003",
+                        "surface-tint": "#ffb3ac"
+                    },
+                    fontFamily: {
+                        "headline": ["Bebas Neue", "cursive"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "p5": ["Epilogue", "sans-serif"],
+                        "condensed": ["Bebas Neue"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .grain-overlay, .grunge-overlay, .grainy-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        .clip-jagged {
+            clip-path: polygon(0% 0%, 100% 5%, 95% 100%, 2% 98%);
+        }
+        .clip-shatter {
+            clip-path: polygon(5% 0%, 100% 0%, 92% 100%, 0% 100%, 12% 50%);
+        }
+        .ink-splatter {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20,20 Q40,0 60,20 T100,20 T80,60 T40,100 T0,60 T20,20' fill='black' opacity='0.2'/%3E%3C/svg%3E");
+        }
+        .halftone-bg {
+            background-image: radial-gradient(#d32f2f 1px, transparent 0);
+            background-size: 10px 10px;
+        }
+        .jagged-border {
+            clip-path: polygon(0% 0%, 100% 5%, 95% 100%, 5% 95%);
+        }
+        .p5-skew { transform: skew(-6deg); }
+        .persona-label-skew { transform: skew(-15deg); }
+        .torn-edge {
+            clip-path: polygon(0% 0%, 5% 2%, 10% 0%, 15% 3%, 20% 0%, 25% 4%, 30% 0%, 35% 2%, 40% 0%, 45% 3%, 50% 1%, 55% 4%, 60% 0%, 65% 2%, 70% 0%, 75% 3%, 80% 0%, 85% 4%, 90% 0%, 95% 2%, 100% 0%, 100% 100%, 0% 100%);
+        }
+        .shiver-effect:active {
+            animation: shiver 0.1s infinite;
+        }
+        @keyframes shiver {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+
+    <!-- React and ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+
+    <!-- React Router -->
+    <script src="https://unpkg.com/history@5/umd/history.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js" crossorigin></script>
+
+    <!-- TG Mini App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+        const ADMIN_ID = 12345678; // ТУТ ВАШ TG ID
+
+        // Helper to get/set slots
+        const getCustomSlots = () => JSON.parse(localStorage.getItem('brbr_slots') || '{}');
+        const saveCustomSlots = (slots) => localStorage.setItem('brbr_slots', JSON.stringify(slots));
+
+        // --- Shared Components ---
+
+        const TopAppBar = () => {
+            const location = useLocation();
+            const navigate = useNavigate();
+            
+            const getLinkClass = (path) => {
+                const baseClass = "uppercase tracking-tighter text-3xl transition-all duration-150 font-headline active:scale-95 shiver-effect ";
+                if (location.pathname === path) {
+                    return baseClass + "text-[#e9c400] skew-x-[-10deg] underline decoration-4 underline-offset-4";
+                }
+                return baseClass + "text-[#e5e2e1] opacity-80 hover:bg-[#d32f2f] hover:text-[#131313] hover:skew-x-[-6deg]";
+            };
+
+            return (
+                <nav className="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-[#131313] bg-opacity-95 backdrop-blur-md shadow-[0_10px_30px_rgba(223,16,20,0.2)]">
+                    <div className="flex items-center gap-4">
+                        <span 
+                            className="material-symbols-outlined text-[#ffb4aa] cursor-pointer md:hidden active:scale-95 shiver-effect" 
+                            onClick={() => alert("Меню в разработке. Бунтарь не нуждается в меню!")}
+                            data-icon="menu">menu</span>
+                        <Link to="/" className="font-headline text-4xl italic font-black text-[#d32f2f] hover:text-[#e9c400] transition-all skew-x-[-6deg] uppercase tracking-tighter active:scale-95 shiver-effect">BRBR_SHOP</Link>
+                    </div>
+                    <div className="hidden md:flex gap-8 items-center skew-x-[-6deg]">
+                        <Link to="/" className={getLinkClass("/")}>ГЛАВНАЯ</Link>
+                        <Link to="/lookbook" className={getLinkClass("/lookbook")}>LOOKBOOK</Link>
+                        <Link to="/booking" className={getLinkClass("/booking")}>ЗАПИСЬ</Link>
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <div 
+                            onClick={() => {
+                                const user = window.Telegram?.WebApp?.initDataUnsafe?.user;
+                                if (user?.id === ADMIN_ID) {
+                                    navigate('/admin');
+                                } else {
+                                    alert(`Личный кабинет мятежника ${user?.first_name || ''} в разработке!`);
+                                }
+                            }}
+                            className="w-10 h-10 rounded-full bg-surface-container overflow-hidden border-2 border-primary-container flex items-center justify-center cursor-pointer hover:bg-primary-container group transition-all active:scale-95 shiver-effect">
+                            {window.Telegram?.WebApp?.initDataUnsafe?.user?.photo_url ? (
+                                <img src={window.Telegram.WebApp.initDataUnsafe.user.photo_url} className="w-full h-full object-cover" />
+                            ) : (
+                                <span className="material-symbols-outlined text-primary-container group-hover:text-white transition-colors" data-icon="person">person</span>
+                            )}
+                        </div>
+                        {window.Telegram?.WebApp?.initDataUnsafe?.user?.id === ADMIN_ID && (
+                            <Link to="/admin" className="text-tertiary-container hover:text-tertiary">
+                                <span className="material-symbols-outlined text-3xl" data-icon="settings">settings</span>
+                            </Link>
+                        )}
+                    </div>
+                </nav>
+            );
+        };
+
+        const BottomNavBar = () => {
+            const location = useLocation();
+
+            const getNavClass = (path) => {
+                const baseClass = "flex flex-col items-center justify-center transition-all px-2 active:scale-95 shiver-effect ";
+                if (location.pathname === path) {
+                    return baseClass + "bg-[#d32f2f] text-[#e5e2e1] skew-x-[-12deg] px-6 py-2 scale-110 shadow-[4px_4px_0px_#e9c400]";
+                }
+                return baseClass + "text-[#e5e2e1] opacity-60 grayscale hover:opacity-100 hover:text-[#e9c400]";
+            };
+
+            return (
+                <nav className="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-[#131313] h-20 border-t-4 border-[#d32f2f] shadow-[0_-10px_40px_rgba(0,0,0,0.8)] pb-safe px-2">
+                    <Link to="/" className={getNavClass("/")}>
+                        <span className="material-symbols-outlined" data-icon="home_max">home_max</span>
+                        <span className="font-body font-black text-[10px] tracking-widest uppercase">ГЛАВНАЯ</span>
+                    </Link>
+                    <Link to="/lookbook" className={getNavClass("/lookbook")}>
+                        <span className="material-symbols-outlined" data-icon="content_cut">content_cut</span>
+                        <span className="font-body font-black text-[10px] tracking-widest uppercase">LOOKBOOK</span>
+                    </Link>
+                    <Link to="/booking" className={getNavClass("/booking")}>
+                        <span className="material-symbols-outlined" data-icon="event_available">event_available</span>
+                        <span className="font-body font-black text-[10px] tracking-widest uppercase">ЗАПИСЬ</span>
+                    </Link>
+                </nav>
+            );
+        };
+
+        const Footer = () => (
+            <footer className="w-full py-12 px-6 relative overflow-hidden bg-[#131313] border-t-2 border-[#353534] pb-24 md:pb-12">
+                <div className="absolute top-0 left-0 w-full h-8 bg-surface-container transform -skew-y-1 -translate-y-4"></div>
+                <div className="flex flex-col md:flex-row justify-between items-start gap-8 max-w-7xl mx-auto relative z-10">
+                    <div className="max-w-xs">
+                        <span className="text-[#e9c400] font-headline text-4xl mb-4 block italic uppercase tracking-tighter">BRBR_SHOP</span>
+                        <p className="font-body text-xs text-[#e5e2e1]/50 uppercase tracking-widest leading-relaxed">ГДЕ СТРАСТЬ ВСТРЕЧАЕТСЯ СО СТАЛЬЮ. СУВЕРЕННЫЙ ВЫБОР КАЖДОГО МУЖЧИНЫ.</p>
+                    </div>
+                    <div className="flex flex-wrap gap-8">
+                        <div className="flex flex-col gap-2">
+                            <span className="font-headline text-xl text-primary tracking-widest uppercase mb-2">КОНТАКТЫ</span>
+                            <span className="text-white font-medium text-sm font-body">УЛ. МЯТЕЖНАЯ, 13</span>
+                            <span className="text-white font-medium text-sm font-body">+7 (666) 000-00-00</span>
+                        </div>
+                        <div className="flex flex-col gap-2">
+                            <span className="font-headline text-xl text-primary tracking-widest uppercase mb-2">СОЦСЕТИ</span>
+                            <div className="flex gap-4">
+                                <a className="text-[#e5e2e1]/50 hover:text-[#d32f2f] hover:tracking-[0.1em] transition-all duration-300 font-body uppercase text-xs font-bold active:scale-95 shiver-effect" href="#">VK</a>
+                                <a className="text-[#e5e2e1]/50 hover:text-[#d32f2f] hover:tracking-[0.1em] transition-all duration-300 font-body uppercase text-xs font-bold active:scale-95 shiver-effect" href="#">TG</a>
+                                <a className="text-[#e5e2e1]/50 hover:text-[#d32f2f] hover:tracking-[0.1em] transition-all duration-300 font-body uppercase text-xs font-bold active:scale-95 shiver-effect" href="#">YT</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/10 relative z-10">
+                    <p className="text-[10px] text-[#e5e2e1]/30 font-body uppercase tracking-widest">© 2024 СУВЕРЕННЫЙ МЯТЕЖНИК. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</p>
+                </div>
+            </footer>
+        );
+
+        // --- Screens ---
+
+        const HomePage = () => {
+            const navigate = useNavigate();
+            return (
+                <main className="relative pt-24 min-h-screen">
+                    {/* Hero Section */}
+                    <section className="relative min-h-[795px] flex flex-col justify-center items-start px-6 md:px-24 overflow-hidden">
+                        <div className="absolute right-0 top-0 w-2/3 h-full -z-10 opacity-40 mix-blend-screen skew-x-[-6deg] translate-x-20">
+                            <img className="w-full h-full object-cover grayscale contrast-125" alt="dramatic black and white portrait of a stylish man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoCckJzclsxZ_1q40gOcBvvJnqOZlfhOAlE7LmgU6FUJSEmVGqwEjWn2T8QyyvOwVxIWzVa2zGtMVUawy44s5I2h_AieVgjAZoaUe7hpdO2AZAs5QDpoQH9GQLQDHZXB46c64mCoLvbvZ9C73d221uo9vIIf4QIIcjGFzWiVjuYDLyNCZJbA7Bw8WJpuApQYguq93IRcApvimAv6yeCP2fpONV-NsxaheNnED5TSwSD6j3O5Z5IIOsgCtT2RpQgMPXdw492dsujD99"/>
+                        </div>
+                        <div className="relative z-10 max-w-4xl">
+                            <div className="inline-block bg-primary-container text-on-primary-container px-4 py-1 font-headline italic -rotate-3 mb-6 tracking-widest text-2xl">
+                                EST. 2024
+                            </div>
+                            <h1 className="text-8xl md:text-[12rem] font-black italic uppercase leading-[0.85] font-headline tracking-tighter -rotate-3 mb-8">
+                                <span className="block text-on-background">BRBR_</span>
+                                <span className="block text-primary-container drop-shadow-[10px_10px_0px_#1c1b1b]">SHOP</span>
+                            </h1>
+                            <p className="font-body text-xl md:text-2xl font-normal max-w-xl mb-12 border-l-4 border-primary pl-6 py-2 bg-surface-container-low/50 backdrop-blur-sm leading-relaxed">
+                                ТЕРРИТОРИЯ СУВЕРЕННОГО МЯТЕЖА. МЫ НЕ ПРОСТО СТРИЖЕМ. МЫ СОЗДАЕМ ТВОЙ ХАРАКТЕР.
+                            </p>
+                            <button onClick={() => navigate('/booking')} className="group relative px-12 py-6 bg-primary-container text-on-primary font-headline font-black text-4xl uppercase tracking-tighter transition-all hover:skew-x-[-12deg] active:scale-95 shiver-effect hover:shadow-[10px_10px_0px_#e9c400] rounded-lg">
+                                ЗАПИСАТЬСЯ
+                                <span className="absolute -right-4 -top-4 material-symbols-outlined text-tertiary text-5xl" data-icon="bolt">bolt</span>
+                            </button>
+                        </div>
+                        <div className="absolute bottom-10 left-0 w-full flex gap-4 overflow-hidden whitespace-nowrap opacity-20 pointer-events-none select-none">
+                            <span className="text-9xl font-black italic font-headline uppercase text-outline-variant opacity-30 tracking-tight">FREEDOM REBEL STYLE CUT BEARD DARK METAPHOR SOVEREIGN</span>
+                        </div>
+                    </section>
+
+                    {/* Services Section */}
+                    <section className="relative px-6 py-24 bg-surface-container-low overflow-hidden" id="services">
+                        <div className="absolute top-0 left-0 w-full h-12 bg-background transform -skew-y-2 origin-left"></div>
+                        <div className="max-w-7xl mx-auto relative z-10">
+                            <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+                                <h2 className="text-6xl md:text-8xl font-black italic uppercase font-headline -rotate-2 bg-background text-on-background px-6 py-4 inline-block shadow-[8px_8px_0px_#d32f2f] tracking-tighter rounded-lg">
+                                    МЕНЮ УСЛУГ
+                                </h2>
+                                <p className="font-headline text-3xl text-primary uppercase tracking-[0.2em] mb-4 italic">THE CUTTING EDGE</p>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                <div onClick={() => navigate('/booking')} className="group relative bg-surface-container p-8 transition-all hover:bg-surface-bright border-b-8 border-primary-container rounded-lg cursor-pointer active:scale-95 shiver-effect">
+                                    <div className="absolute top-4 right-4 text-primary opacity-20 group-hover:opacity-100 transition-opacity">
+                                        <span className="material-symbols-outlined text-6xl" data-icon="content_cut">content_cut</span>
+                                    </div>
+                                    <h3 className="text-4xl font-headline italic mb-4 group-hover:text-primary-container transition-colors uppercase tracking-tight">Стрижка классическая</h3>
+                                    <p className="text-on-secondary-container mb-8 font-normal leading-relaxed">Бессмертный стиль для настоящего мятежника. Мы подчеркнем твой характер.</p>
+                                    <div className="flex justify-between items-end">
+                                        <span className="text-5xl font-headline italic text-tertiary">400₽</span>
+                                        <span className="text-sm font-headline uppercase tracking-widest opacity-50">40 МИНУТ</span>
+                                    </div>
+                                </div>
+                                <div onClick={() => navigate('/booking')} className="group relative bg-surface-container p-8 transition-all hover:bg-surface-bright border-b-8 border-tertiary rounded-lg cursor-pointer active:scale-95 shiver-effect">
+                                    <div className="absolute top-4 right-4 text-tertiary opacity-20 group-hover:opacity-100 transition-opacity">
+                                        <span className="material-symbols-outlined text-6xl" data-icon="face">face</span>
+                                    </div>
+                                    <h3 className="text-4xl font-headline italic mb-4 group-hover:text-tertiary transition-colors uppercase tracking-tight">Уход за бородой</h3>
+                                    <p className="text-on-secondary-container mb-8 font-normal leading-relaxed">Коррекция формы и опасное бритье. Королевский ритуал.</p>
+                                    <div className="flex justify-between items-end">
+                                        <span className="text-5xl font-headline italic text-tertiary">300₽</span>
+                                        <span className="text-sm font-headline uppercase tracking-widest opacity-50">20 МИНУТ</span>
+                                    </div>
+                                </div>
+                                <div onClick={() => navigate('/booking')} className="group relative bg-primary-container text-on-primary-container p-8 transition-all -rotate-1 shadow-[15px_15px_0px_#131313] rounded-lg cursor-pointer hover:rotate-0 active:scale-95 shiver-effect">
+                                    <div className="absolute top-4 right-4 text-on-primary opacity-30">
+                                        <span className="material-symbols-outlined text-6xl" data-icon="star">star</span>
+                                    </div>
+                                    <h3 className="text-4xl font-headline italic mb-4 uppercase tracking-tight">Стрижка машинкой</h3>
+                                    <p className="mb-8 font-normal leading-relaxed">Ультракоротко и дерзко. Ничего лишнего, только сталь и стиль.</p>
+                                    <div className="flex justify-between items-end">
+                                        <span className="text-5xl font-headline italic text-on-primary">300₽</span>
+                                        <span className="text-sm font-headline uppercase tracking-widest opacity-70">20 МИНУТ</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            );
+        };
+
+        const BookingPage = () => {
+            const [selectedService, setSelectedService] = useState('classic');
+            const [selectedDate, setSelectedDate] = useState(12);
+            const [selectedTime, setSelectedTime] = useState('');
+            const [disabledSlots, setDisabledSlots] = useState({});
+            const navigate = useNavigate();
+
+            useEffect(() => {
+                setDisabledSlots(getCustomSlots());
+            }, []);
+
+            const isSlotDisabled = (date, time) => {
+                return disabledSlots[date]?.includes(time);
+            };
+
+            const allTimes = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30'];
+
+            const handleConfirm = () => {
+                if (!selectedTime) {
+                    alert("⚠️ Выберите время!");
+                    return;
+                }
+                const serviceName = selectedService === 'classic' ? 'Стрижка классическая' : selectedService === 'clipper' ? 'Стрижка машинкой' : 'Борода';
+                alert(`✅ ЗАПИСЬ ПОДТВЕРЖДЕНА!\nУслуга: ${serviceName}\nДата: ${selectedDate} октября\nВремя: ${selectedTime}`);
+                navigate('/');
+            };
+
+            const getPrice = () => {
+                if (selectedService === 'classic') return '400₽';
+                return '300₽';
+            };
+
+            const getDuration = () => {
+                if (selectedService === 'classic') return '40 МИНУТ';
+                return '20 МИНУТ';
+            };
+
+            return (
+                <main className="min-h-screen pt-24 pb-32 px-4 relative overflow-hidden">
+                    <div className="absolute -top-20 -right-20 w-96 h-96 bg-primary-container/10 -rotate-12 blur-3xl -z-10"></div>
+                    <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 relative mt-8">
+                        {/* LEFT SECTION */}
+                        <div className="lg:col-span-4 flex flex-col gap-6">
+                            <div className="bg-surface-container-low p-1 -rotate-2 relative rounded-lg">
+                                <div className="absolute -top-4 -left-4 bg-tertiary text-on-tertiary px-4 py-1 font-black italic -rotate-3 z-10 rounded-lg shadow-md">
+                                    ШАГ 01
+                                </div>
+                                <div className="bg-surface p-6 border-l-8 border-primary-container rounded-lg">
+                                    <h2 className="font-headline font-black text-5xl uppercase tracking-tighter italic mb-8 -rotate-1">ВЫБОР УСЛУГИ</h2>
+                                    <div className="flex flex-col gap-3">
+                                        <button 
+                                            onClick={() => setSelectedService('classic')}
+                                            className={`group flex justify-between items-center p-4 ${selectedService === 'classic' ? 'bg-primary-container text-white' : 'bg-surface-container-high text-on-surface-variant hover:bg-surface-bright'} -skew-x-6 hover:translate-x-4 transition-all duration-150 rounded-lg active:scale-95 shiver-effect`}>
+                                            <span className="font-bold text-lg font-body uppercase">Стрижка классическая</span>
+                                            {selectedService === 'classic' ? <span className="material-symbols-outlined" data-icon="check_circle">check_circle</span> : <span className="text-xs opacity-50 font-mono">400₽</span>}
+                                        </button>
+                                        <button 
+                                            onClick={() => setSelectedService('clipper')}
+                                            className={`group flex justify-between items-center p-4 ${selectedService === 'clipper' ? 'bg-primary-container text-white' : 'bg-surface-container-high text-on-surface-variant hover:bg-surface-bright'} -skew-x-6 hover:translate-x-4 transition-all duration-150 rounded-lg active:scale-95 shiver-effect`}>
+                                            <span className="font-bold text-lg font-body uppercase">Стрижка машинкой</span>
+                                            {selectedService === 'clipper' ? <span className="material-symbols-outlined" data-icon="check_circle">check_circle</span> : <span className="text-xs opacity-50 font-mono">300₽</span>}
+                                        </button>
+                                        <button 
+                                            onClick={() => setSelectedService('beard')}
+                                            className={`group flex justify-between items-center p-4 ${selectedService === 'beard' ? 'bg-primary-container text-white' : 'bg-surface-container-high text-on-surface-variant hover:bg-surface-bright'} -skew-x-6 hover:translate-x-4 transition-all duration-150 rounded-lg active:scale-95 shiver-effect`}>
+                                            <span className="font-bold text-lg font-body uppercase">Борода</span>
+                                            {selectedService === 'beard' ? <span className="material-symbols-outlined" data-icon="check_circle">check_circle</span> : <span className="text-xs opacity-50 font-mono">300₽</span>}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* MIDDLE SECTION */}
+                        <div className="lg:col-span-8 space-y-8">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div className="bg-surface-container-high p-8 clip-jagged relative border-b-4 border-tertiary rounded-lg">
+                                    <div className="flex justify-between items-start mb-6">
+                                        <h3 className="font-headline font-black text-6xl italic uppercase text-primary -rotate-2">ДАТА</h3>
+                                        <div className="text-right">
+                                            <div className="text-6xl font-p5 font-black italic tracking-tighter text-on-background">{selectedDate}</div>
+                                            <div className="text-xl font-bold uppercase text-tertiary font-body">ОКТЯБРЯ</div>
+                                        </div>
+                                    </div>
+                                    <div className="grid grid-cols-7 gap-2">
+                                        {[12, 13, 14, 15, 16, 17, 18].map(day => (
+                                            <div 
+                                                key={day}
+                                                onClick={() => setSelectedDate(day)}
+                                                className={`h-10 flex items-center justify-center cursor-pointer font-bold rounded-lg transition-all duration-200 active:scale-95 shiver-effect ${selectedDate === day ? 'bg-primary-container text-white font-p5 font-black text-lg rotate-6 scale-110 shadow-lg relative' : 'bg-surface-container-highest text-on-surface hover:bg-surface-bright font-body'}`}>
+                                                {day}
+                                                {selectedDate === day && <div className="absolute -top-1 -right-1 w-2 h-2 bg-tertiary rounded-full"></div>}
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div className="bg-surface-container-low p-8 rotate-1 relative overflow-hidden rounded-lg">
+                                    <h3 className="font-headline font-black text-6xl italic uppercase text-white mb-6 -rotate-3 text-right">ВРЕМЯ</h3>
+                                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                                        {allTimes.map(time => {
+                                            const disabled = isSlotDisabled(selectedDate, time);
+                                            return (
+                                                <button 
+                                                    key={time}
+                                                    disabled={disabled}
+                                                    onClick={() => setSelectedTime(time)}
+                                                    className={`py-3 px-4 transition-all duration-200 font-body font-black text-xl italic rounded-lg active:scale-95 shiver-effect ${disabled ? 'opacity-20 cursor-not-allowed grayscale' : selectedTime === time ? 'bg-primary text-on-primary font-p5 -skew-x-12 scale-105 shadow-xl' : 'bg-surface-container-highest hover:bg-surface-bright'}`}>
+                                                    {time}
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="bg-surface-container p-12 relative overflow-hidden rounded-lg">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                                    <div className="relative">
+                                        <input className="peer w-full bg-transparent border-none border-b-2 border-primary py-4 text-2xl font-black uppercase focus:ring-0 placeholder-transparent font-body focus:outline-none" id="name" placeholder=" " type="text" defaultValue={window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name || ''}/>
+                                        <label className="absolute left-0 top-0 text-primary-fixed-dim uppercase font-black italic text-sm tracking-widest transition-all peer-placeholder-shown:text-2xl peer-placeholder-shown:top-4 peer-focus:top-0 peer-focus:text-sm peer-focus:-rotate-3 font-headline cursor-text" htmlFor="name">ВАШЕ ИМЯ</label>
+                                    </div>
+                                    <div className="relative">
+                                        <input className="peer w-full bg-transparent border-none border-b-2 border-primary py-4 text-2xl font-black uppercase focus:ring-0 placeholder-transparent font-body focus:outline-none" id="phone" placeholder=" " type="tel"/>
+                                        <label className="absolute left-0 top-0 text-primary-fixed-dim uppercase font-black italic text-sm tracking-widest transition-all peer-placeholder-shown:text-2xl peer-placeholder-shown:top-4 peer-focus:top-0 peer-focus:text-sm peer-focus:-rotate-3 font-headline cursor-text" htmlFor="phone">ТЕЛЕФОН</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-col md:flex-row justify-end items-center gap-8 pt-12">
+                                <div className="text-right">
+                                    <div className="font-headline font-black text-tertiary italic text-4xl">ИТОГО: {getPrice()}</div>
+                                    <div className="font-body font-bold text-[10px] opacity-70 uppercase tracking-widest">ДЛИТЕЛЬНОСТЬ: {getDuration()}</div>
+                                </div>
+                                <button 
+                                    onClick={handleConfirm}
+                                    className="group relative overflow-visible transform hover:scale-105 active:scale-95 shiver-effect transition-all duration-200">
+                                    <div className="relative bg-primary-container px-16 py-8 clip-shatter overflow-hidden shadow-[10px_10px_0px_#fdd400] rounded-lg">
+                                        <div className="relative flex flex-col items-center">
+                                            <span className="text-white font-headline font-black text-6xl italic leading-none tracking-tighter -rotate-1 group-hover:text-tertiary transition-colors">ПОДТВЕРДИТЬ</span>
+                                        </div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            );
+        };
+
+        const LookbookPage = () => {
+            const navigate = useNavigate();
+            const user = window.Telegram?.WebApp?.initDataUnsafe?.user;
+            
+            const looks = [
+                { id: 1, name: "URBAN_FADE", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCfAjLvEhm-K9zPJ3G-Zg2mykLeTimE-jVD6Z4Ibqj05youIIeYpu22qKnVI86Ad4cwtiQdwL45UJXUK1Z4qJ230zF9Bmg7zZlxciY7OAl-9BBWrBHuQeaXSMlMHRrygwujhqzci2d-Cr716YnPgxFAaprUIpuT0Nmozj60TrgdRvMUJGIO-bbqdde-LeS-6UHR7FXANMBsB7UhjT1fF1HzeoLZmRSE0Hu5APQ_jIJqMWeuwg1PfcoRmMiYL-Lfrb8ZJ7J8zbketoqT", rotation: "rotate-2" },
+                { id: 2, name: "TEXTURED_CROP", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDt7j0FXXvKW_eBkwz6IdyQDWngxXgyYvUPeJ3cOc93r_u3R6P5joQZZElwZSUATqG0gPoOHP3UEFr1oOxeci5tHrVzwQ5qsUpzoauCWGV3A1hldqNfWU1uWBQZ-F1ioXIkOebAk1k7YIWhONBW4Yz0iCnQeMC5YESxnUe-BvbLd_cV0-LOh-4g81vS7BAesD2g62F4ViowbHmwcRdyhBQ-sZXy1IO_FT2ozNE__BJBWrU7In9iSi658b_ZjcNVLOPZyVXxTD3yxwU_", rotation: "-rotate-3", offset: "md:mt-24" }
+            ];
+
+            const userHistory = [
+                { date: "12.02.2024", type: "Стрижка классическая", img: "https://images.unsplash.com/photo-1517832606299-7ae9b620a186?q=80&w=400" },
+                { date: "15.01.2024", type: "Борода", img: "https://images.unsplash.com/photo-1593726852932-5259ba8b8496?q=80&w=400" }
+            ];
+
+            return (
+                <main className="min-h-screen pt-32 pb-32 px-4 md:px-12 max-w-7xl mx-auto">
+                    <section className="relative mb-24">
+                        <div className="relative z-10">
+                            <h2 className="font-headline text-7xl md:text-[8rem] font-black italic uppercase -rotate-2 text-primary tracking-tighter inline-block bg-background px-6 py-2 shadow-[20px_20px_0_0_#fdd400] rounded-lg">
+                                LOOKBOOK
+                            </h2>
+                        </div>
+                    </section>
+
+                    {user && (
+                        <section className="mb-24 relative">
+                            <h3 className="font-headline text-5xl text-white mb-8 italic uppercase border-l-8 border-tertiary pl-6">МОИ СТРИЖКИ</h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                {userHistory.map((item, i) => (
+                                    <div key={i} className="bg-surface-container-high p-4 flex gap-6 items-center border-b-4 border-tertiary -skew-x-3 rounded-lg">
+                                        <div className="w-24 h-24 bg-surface-container-highest overflow-hidden rounded-lg shrink-0">
+                                            <img src={item.img} className="w-full h-full object-cover grayscale" />
+                                        </div>
+                                        <div>
+                                            <div className="font-body font-black text-xl text-tertiary italic">{item.date}</div>
+                                            <div className="font-headline text-2xl text-white uppercase">{item.type}</div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+                    )}
+
+                    <h3 className="font-headline text-5xl text-white mb-12 italic uppercase border-l-8 border-primary pl-6">ГАЛЕРЕЯ РАБОТ</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16 md:gap-x-20 md:gap-y-32 relative">
+                        {looks.map((look) => (
+                            <div 
+                                key={look.id} 
+                                onClick={() => navigate('/booking')}
+                                className={`relative group cursor-pointer active:scale-95 shiver-effect ${look.offset || ''}`}>
+                                <div className={`bg-white p-5 pb-16 ${look.rotation} group-hover:rotate-0 transition-transform duration-500 shadow-2xl relative z-10 rounded-lg`}>
+                                    <div className="aspect-square bg-surface-container-highest overflow-hidden rounded-lg">
+                                        <img alt={look.name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src={look.img}/>
+                                    </div>
+                                    <h3 className="mt-6 font-headline text-3xl text-black font-black uppercase italic tracking-tight">{look.name}</h3>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </main>
+            );
+        };
+
+        const AdminPanel = () => {
+            const [selectedDate, setSelectedDate] = useState(12);
+            const [customSlots, setCustomSlots] = useState({});
+            const navigate = useNavigate();
+
+            useEffect(() => {
+                setCustomSlots(getCustomSlots());
+                if (window.Telegram?.WebApp?.initDataUnsafe?.user?.id !== ADMIN_ID) {
+                    navigate('/');
+                }
+            }, []);
+
+            const allTimes = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30'];
+
+            const toggleSlot = (time) => {
+                const currentSlots = { ...customSlots };
+                if (!currentSlots[selectedDate]) currentSlots[selectedDate] = [];
+                
+                if (currentSlots[selectedDate].includes(time)) {
+                    currentSlots[selectedDate] = currentSlots[selectedDate].filter(t => t !== time);
+                } else {
+                    currentSlots[selectedDate].push(time);
+                }
+                
+                setCustomSlots(currentSlots);
+                saveCustomSlots(currentSlots);
+            };
+
+            return (
+                <main className="min-h-screen pt-32 pb-32 px-4 max-w-4xl mx-auto">
+                    <h2 className="font-headline text-6xl text-primary uppercase italic mb-12 -rotate-2">Админка: Слоты</h2>
+                    
+                    <div className="bg-surface-container p-8 rounded-lg mb-8">
+                        <h3 className="font-headline text-3xl mb-6">1. Выберите дату</h3>
+                        <div className="flex gap-2 overflow-x-auto pb-4">
+                            {[12, 13, 14, 15, 16, 17, 18].map(day => (
+                                <button key={day} onClick={() => setSelectedDate(day)} className={`px-6 py-2 rounded-lg font-black ${selectedDate === day ? 'bg-primary text-white' : 'bg-surface-container-high'}`}>{day}</button>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="bg-surface-container p-8 rounded-lg">
+                        <h3 className="font-headline text-3xl mb-6">2. Отключить время (Красный = Занято)</h3>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            {allTimes.map(time => {
+                                const isDisabled = customSlots[selectedDate]?.includes(time);
+                                return (
+                                    <button 
+                                        key={time} 
+                                        onClick={() => toggleSlot(time)}
+                                        className={`py-4 rounded-lg font-black text-2xl italic transition-all ${isDisabled ? 'bg-primary text-white scale-95 shadow-inner' : 'bg-surface-container-highest opacity-50'}`}>
+                                        {time}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+                    
+                    <button onClick={() => navigate('/')} className="mt-12 bg-white text-black px-8 py-4 font-headline text-2xl italic -rotate-1 hover:rotate-0 transition-all rounded-lg">ВЫЙТИ ИЗ АДМИНКИ</button>
+                </main>
+            );
+        };
+
+        const App = () => {
+            useEffect(() => {
+                const tg = window.Telegram?.WebApp;
+                if (tg) {
+                    tg.ready();
+                    tg.expand();
+                    tg.headerColor = "#131313";
+                    tg.backgroundColor = "#131313";
+                }
+            }, []);
+
+            return (
+                <div className="grain-overlay-wrapper">
+                    <div className="grain-overlay fixed inset-0 z-[100]"></div>
+                    <TopAppBar />
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/booking" element={<BookingPage />} />
+                        <Route path="/lookbook" element={<LookbookPage />} />
+                        <Route path="/admin" element={<AdminPanel />} />
+                    </Routes>
+                    <Footer />
+                    <BottomNavBar />
+                </div>
+            );
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(
+            <MemoryRouter>
+                <App />
+            </MemoryRouter>
+        );
+    </script>
+</body>
+</html>
